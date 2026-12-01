@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Migliora le tue foto · Private Me</title>
+<meta name="description" content="Carica le tue foto: Private Me migliora luce e illuminazione in automatico, senza modificarle. Tutto avviene sul tuo dispositivo.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6efe0;--card:#fffaf0;--tile:#eee4cf;--ln:#e0d4ba;--ink:#1b2a3a;--mut:#5a6672;--jn:#1c3556;--teal:#0a7f76;--tl:#12b3a5}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+a{color:inherit}
+header{border-bottom:1px solid var(--ln)}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.br{font-weight:800;font-size:19px;text-decoration:none}.br span{color:var(--teal)}
+.back{font-size:15px;color:var(--mut);text-decoration:none;font-weight:600}
+main{padding:48px 0 80px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;font-weight:800;text-align:center;text-wrap:balance}
+.sub{color:var(--mut);text-align:center;max-width:560px;margin:0 auto 34px}
+.drop{display:block;max-width:640px;margin:0 auto;background:var(--card);border:2px dashed var(--ln);border-radius:28px;padding:44px 24px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative}
+.drop:hover,.drop.on{border-color:var(--teal);background:#fffdf6}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{outline:3px solid var(--tl);outline-offset:3px}
+.ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#12b3a5,#0a7f76);color:#fff}
+.drop b{display:block;font-size:20px;margin-bottom:4px}.drop small{color:var(--mut);font-size:15px}
+.chosen{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px;margin:22px auto 0}
+.chosen div{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--tile)}
+.chosen img{width:100%;height:100%;object-fit:cover;display:block}
+.chosen button{position:absolute;top:3px;right:3px;width:24px;height:24px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(27,42,58,.75);color:#fff;font-size:14px;line-height:24px;cursor:pointer}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{font:inherit;font-weight:700;min-height:50px;padding:12px 30px;border-radius:14px;border:0;background:var(--jn);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.o{background:none;color:var(--ink);border:1.5px solid var(--ln)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.prog{max-width:520px;margin:40px auto 0;text-align:center}
+.bar{height:10px;border-radius:99px;background:var(--tile);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#12b3a5,#0a7f76);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;background:#111;aspect-ratio:4/5;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ph .bf{opacity:0;transition:opacity .15s}.ph.show .bf{opacity:1}
+.tag{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--teal);color:#fff;pointer-events:none}
+.ph.show .tag{background:rgba(27,42,58,.8)}
+.cb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.cb span{font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb .btn{min-height:44px;padding:8px 16px;font-size:15px;flex:none}
+.hint{text-align:center;color:var(--mut);font-size:15px;margin:10px 0 0}
+.note{max-width:640px;margin:34px auto 0;text-align:center;font-size:14px;color:var(--mut)}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--jn);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w nav"><a href="/" class="br">Private Me</a><a href="/" class="back">← Torna al sito</a></div></header>
+
+<main class="w">
+  <!-- 1. Scelta delle foto -->
+  <section id="s1">
+    <h1>Carica le tue foto da migliorare</h1>
+    <p class="sub">Sistemiamo in automatico luce, ombre e colore della luce, senza filtri e senza cambiare nulla di ciò che c'è nella foto.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" multiple>
+      <div class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/></svg></div>
+      <b>Scegli le foto</b>
+      <small>Tocca qui o trascina le immagini · anche più di una</small>
+    </label>
+    <div class="chosen" id="chosen"></div>
+    <div class="actions"><button class="btn" id="go" disabled>Carica</button></div>
+    <p class="note">Le foto non vengono inviate a nessun server: il miglioramento avviene direttamente sul tuo telefono o computer.</p>
+  </section>
+
+  <!-- 2. Elaborazione -->
+  <section id="s2" class="hide">
+    <h1>Sto migliorando le tue foto…</h1>
+    <div class="prog"><div id="pt">0 di 0</div><div class="bar"><i id="pb"></i></div></div>
+  </section>
+
+  <!-- 3. Risultati -->
+  <section id="s3" class="hide">
+    <h1>Ecco le tue foto migliorate</h1>
+    <p class="sub" style="margin-bottom:22px">Tieni premuto su una foto per vedere com'era prima.</p>
+    <div class="actions" style="margin-top:0"><button class="btn" id="all">Salva tutte</button><button class="btn o" id="again">Migliora altre foto</button></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer><div class="w">© Private Me</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MAXPX=16e6;
+let picked=[],results=[];
+
+/* ---------- miglioramento luce ---------- */
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function stats(d){
+  const h=new Uint32Array(256);let n=0,sr=0,sg=0,sb=0,sl=0,dark=0,bri=0;
+  const step=Math.max(4,Math.floor(d.length/4/250000)*4);
+  for(let i=0;i<d.length;i+=step){const r=d[i],g=d[i+1],b=d[i+2],L=(.2126*r+.7152*g+.0722*b)|0;h[L]++;n++;sr+=r;sg+=g;sb+=b;sl+=L;if(L<38)dark++;if(L>235)bri++}
+  const pc=q=>{let c=0,t=q*n;for(let i=0;i<256;i++){c+=h[i];if(c>=t)return i}return 255};
+  let lo=pc(.005)*.8,hi=255-(255-pc(.995))*.8;if(hi-lo<60){const m=(hi+lo)/2;lo=m-30;hi=m+30}
+  const m=clamp((sl/n-lo)/(hi-lo),.05,.95),g=clamp(Math.log(.46)/Math.log(m),.65,1.35);
+  const mr=sr/n,mg=sg/n,mb=sb/n,avg=(mr+mg+mb)/3;
+  return{lo,hi,gamma:1+(g-1)*.7,kS:clamp(dark/n*4,0,1),kH:clamp(bri/n*6,0,1),gain:[mr,mg,mb].map(c=>1+(clamp(avg/Math.max(c,1),.85,1.18)-1)*.6)};
+}
+function luts(st){
+  const out=[];
+  for(let c=0;c<3;c++){
+    const L=new Uint8ClampedArray(256);
+    for(let i=0;i<256;i++){
+      let x=Math.min(255,i*st.gain[c]);
+      x=Math.pow(clamp((x-st.lo)/(st.hi-st.lo),0,1),st.gamma);
+      x+=st.kS*.6*x*(1-x)**3;x-=st.kH*.5*x**3*(1-x);x+=.15*(x*x*(3-2*x)-x);
+      L[i]=x*255;
+    }
+    out.push(L);
+  }
+  return out;
+}
+function enhance(img){
+  const k=Math.min(1,Math.sqrt(MAXPX/(img.naturalWidth*img.naturalHeight)));
+  const w=Math.round(img.naturalWidth*k),h=Math.round(img.naturalHeight*k);
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,w,h);
+  const id=x.getImageData(0,0,w,h),a=id.data,[lr,lg,lb]=luts(stats(a)),v=.3;
+  for(let i=0;i<a.length;i+=4){
+    let r=lr[a[i]],g=lg[a[i+1]],b=lb[a[i+2]];
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(r+g+b)/3,s=1+v*(1-(mx-mn)/255)*(r>g&&g>b?.5:1);
+    a[i]=l+(r-l)*s;a[i+1]=l+(g-l)*s;a[i+2]=l+(b-l)*s;
+  }
+  x.putImageData(id,0,0);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.95));
+}
+
+/* ---------- scelta foto ---------- */
+function addFiles(files){
+  for(const f of files){if(f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name))picked.push({file:f,url:URL.createObjectURL(f)})}
+  drawChosen();
+}
+function drawChosen(){
+  const box=$('chosen');box.textContent='';
+  picked.forEach((p,i)=>{
+    const d=document.createElement('div'),im=document.createElement('img'),x=document.createElement('button');
+    im.src=p.url;im.alt='';x.textContent='×';x.setAttribute('aria-label','Rimuovi '+p.file.name);
+    x.onclick=e=>{e.preventDefault();URL.revokeObjectURL(p.url);picked.splice(i,1);drawChosen()};
+    d.append(im,x);box.append(d);
+  });
+  $('go').disabled=!picked.length;
+  $('go').textContent=picked.length>1?'Carica '+picked.length+' foto':'Carica';
+}
+$('file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('on')));
+drop.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});
+
+/* ---------- elaborazione ---------- */
+function show(id){for(const s of['s1','s2','s3'])$(s).classList.toggle('hide',s!==id);scrollTo(0,0)}
+$('go').onclick=async()=>{
+  show('s2');results=[];let bad=0;
+  for(let i=0;i<picked.length;i++){
+    $('pt').textContent='Foto '+(i+1)+' di '+picked.length;$('pb').style.width=(i/picked.length*100)+'%';
+    await new Promise(r=>setTimeout(r,30));
+    const p=picked[i];
+    try{
+      const im=new Image();im.src=p.url;await im.decode();
+      const blob=await enhance(im);
+      results.push({name:p.file.name.replace(/\.[^.]+$/,'')+'-migliorata.jpg',before:p.url,blob,after:URL.createObjectURL(blob)});
+    }catch(e){bad++}
+  }
+  $('pb').style.width='100%';
+  drawResults();show('s3');
+  if(bad)toast(bad+(bad>1?' foto non leggibili':' foto non leggibile')+' da questo browser: prova in JPEG');
+};
+function drawResults(){
+  const g=$('grid');g.textContent='';
+  results.forEach(r=>{
+    const card=document.createElement('div');card.className='card';
+    const ph=document.createElement('div');ph.className='ph';ph.title='Tieni premuto per vedere com\'era prima';
+    const a=document.createElement('img');a.src=r.after;a.alt='Foto migliorata';
+    const b=document.createElement('img');b.src=r.before;b.alt='Foto originale';b.className='bf';
+    const t=document.createElement('span');t.className='tag';t.textContent='Migliorata';
+    ph.append(a,b,t);
+    const on=e=>{e.preventDefault();ph.classList.add('show');t.textContent='Prima'},off=()=>{ph.classList.remove('show');t.textContent='Migliorata'};
+    ph.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>ph.addEventListener(ev,off));
+    ph.addEventListener('contextmenu',e=>e.preventDefault());
+    const cb=document.createElement('div');cb.className='cb';
+    const nm=document.createElement('span');nm.textContent=r.name;
+    const btn=document.createElement('button');btn.className='btn';btn.textContent='Salva';btn.onclick=()=>save([r]);
+    cb.append(nm,btn);card.append(ph,cb);g.append(card);
+  });
+  $('all').classList.toggle('hide',results.length<2);
+}
+
+/* ---------- salvataggio ---------- */
+async function save(list){
+  const files=list.map(r=>new File([r.blob],r.name,{type:'image/jpeg'}));
+  // Su iPhone/Android il menu Condividi permette "Salva immagine" direttamente nel rullino
+  if(navigator.canShare&&navigator.canShare({files})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){
+    try{await navigator.share({files});return}catch(e){if(e.name==='AbortError')return}
+  }
+  for(const r of list){
+    const a=document.createElement('a');a.href=r.after;a.download=r.name;document.body.append(a);a.click();a.remove();
+    await new Promise(res=>setTimeout(res,400));
+  }
+  toast(list.length>1?list.length+' foto scaricate':'Foto scaricata');
+}
+$('all').onclick=()=>save(results);
+$('again').onclick=()=>{
+  results.forEach(r=>URL.revokeObjectURL(r.after));picked.forEach(p=>URL.revokeObjectURL(p.url));
+  results=[];picked=[];drawChosen();show('s1');
+};
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+}
+</script>
+</body>
+</html>
