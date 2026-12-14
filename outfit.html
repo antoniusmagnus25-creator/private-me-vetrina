@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Outfit dal tuo armadio · Private Me</title>
+<meta name="description" content="Fotografa i tuoi vestiti una volta sola: Private Me ti propone ogni giorno combinazioni pronte, senza stare mezz'ora davanti all'armadio. Le foto restano sul tuo dispositivo.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6efe0;--card:#fffaf0;--tile:#eee4cf;--ln:#e0d4ba;--ink:#1b2a3a;--mut:#5a6672;--jn:#1c3556;--teal:#0a7f76;--tl:#12b3a5;--red:#b8412f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+a{color:inherit}
+header{border-bottom:1px solid var(--ln)}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.br{font-weight:800;font-size:19px;text-decoration:none}
+.back{font-size:15px;color:var(--mut);text-decoration:none;font-weight:600}
+main{padding:34px 0 80px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;text-align:center;text-wrap:balance}
+.sub{color:var(--mut);text-align:center;max-width:580px;margin:0 auto 24px}
+.hide{display:none!important}
+button{font:inherit}
+.btn{font-weight:700;min-height:50px;padding:12px 26px;border-radius:14px;border:0;background:var(--jn);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.o{background:none;color:var(--ink);border:1.5px solid var(--ln)}
+.btn.s{min-height:42px;padding:8px 16px;font-size:15px}
+.btn.d{background:none;color:var(--red);border:1.5px solid #e6c3bb}
+.btn:focus-visible,button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--tl);outline-offset:2px}
+.tabs{display:flex;gap:6px;background:var(--tile);border-radius:16px;padding:5px;max-width:460px;margin:0 auto 26px}
+.tabs button{flex:1;border:0;background:none;border-radius:12px;padding:10px 6px;font-weight:700;font-size:15px;color:var(--mut);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(27,42,58,.12)}
+.drop{display:block;max-width:640px;margin:0 auto;background:var(--card);border:2px dashed var(--ln);border-radius:28px;padding:30px 20px;text-align:center;cursor:pointer;position:relative;transition:border-color .2s,background .2s}
+.drop:hover,.drop.on{border-color:var(--teal);background:#fffdf6}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.ic{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#12b3a5,#0a7f76);color:#fff}
+.drop b{display:block;font-size:19px}.drop small{color:var(--mut);font-size:15px}
+.tip{max-width:640px;margin:14px auto 0;color:var(--mut);font-size:14px;text-align:center}
+.banner{max-width:640px;margin:18px auto 0;background:#fff3d6;border:1px solid #ecd391;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.banner span{font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips.c{justify-content:center}
+.chip{border:1.5px solid var(--ln);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink);min-height:40px}
+.chip[aria-pressed=true]{background:var(--jn);color:#fff;border-color:var(--jn)}
+.chip.big{padding:12px 18px;font-size:16px;min-height:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:12px;margin-top:20px}
+.tile{position:relative;background:var(--card);border:1px solid var(--ln);border-radius:18px;overflow:hidden;cursor:pointer;padding:0;text-align:left;display:block;width:100%}
+.tile .im{aspect-ratio:1;background:var(--tile);display:block;position:relative}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.tile .lb{display:flex;align-items:center;gap:6px;padding:7px 9px;font-size:13px;color:var(--mut)}
+.dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.tile .nw{position:absolute;right:6px;top:6px;background:#fff3d6;color:#8a5a00;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px}
+.empty{text-align:center;color:var(--mut);max-width:460px;margin:30px auto}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.filters label{font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:4px;font-weight:600}
+.filters select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);min-height:44px}
+.wxl{max-width:520px;margin:-4px auto 16px;text-align:center;font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:8px 12px}
+.pick{max-width:560px;margin:0 auto;text-align:center}
+.pick h2{font-size:22px;margin:0 0 14px}
+.hint{max-width:520px;margin:14px auto 0;font-size:14px;color:var(--mut);text-align:center;background:#fff3d6;border:1px solid #ecd391;border-radius:14px;padding:10px 12px}
+.look{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--ln);border-radius:26px;padding:16px}
+.look .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.look .g .tile{cursor:default}
+.look .g .tile.w2{grid-column:1/3}
+.look .g .tile.w2 .im{aspect-ratio:2/1}
+.act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.cnt{text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.saved .look{padding:10px;border-radius:20px;max-width:none}
+.saved .look .g{gap:6px}
+.saved .look .tile .lb{display:none}
+.saved .look .tile{border-radius:12px}
+.sh{position:fixed;inset:0;z-index:20;background:rgba(27,42,58,.55);display:flex;align-items:flex-end;justify-content:center}
+.sh>div{background:var(--bg);width:100%;max-width:560px;max-height:94svh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0))}
+@media(min-width:700px){.sh{align-items:center}.sh>div{border-radius:26px}}
+.sh .ph{height:min(40svh,320px);background:var(--tile);border-radius:18px;position:relative;margin-bottom:12px}
+.sh .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sh h2{font-size:15px;margin:14px 0 8px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.sh .top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;font-weight:600}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:3px solid var(--jn);outline-offset:2px}
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;color:var(--mut);font-weight:600;font-size:15px;padding:6px 0}
+.sh .foot{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.prog{max-width:520px;margin:30px auto;text-align:center}
+.bar{height:10px;border-radius:99px;background:var(--tile);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#12b3a5,#0a7f76);transition:width .3s}
+.note{max-width:640px;margin:30px auto 0;text-align:center;font-size:14px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--jn);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center;z-index:30}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--ln);padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w nav"><a href="/" class="br">Private Me</a><a href="/" class="back">← Torna al sito</a></div></header>
+
+<main class="w">
+  <h1>Il tuo armadio, sempre in ordine</h1>
+  <p class="sub">Fotografa i tuoi vestiti una volta sola. Poi ti proponiamo noi gli abbinamenti, senza stare mezz'ora davanti all'armadio.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-arm" aria-selected="true">Armadio</button>
+    <button role="tab" id="t-out" aria-selected="false">Outfit</button>
+    <button role="tab" id="t-sav" aria-selected="false">Salvati</button>
+  </div>
+
+  <!-- ARMADIO -->
+  <section id="v-arm">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" multiple>
+      <div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      <b>Aggiungi vestiti</b>
+      <small>Scatta o scegli le foto · anche più di una alla volta</small>
+    </label>
+    <p class="tip">Per un risultato migliore appoggia il capo su un letto o un pavimento di colore uniforme, con buona luce.</p>
+    <div class="banner hide" id="todo"><span id="todoT"></span><button class="btn s" id="todoB">Continua</button></div>
+    <div class="chips" id="cfil" style="margin-top:22px"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty hide" id="emptyA">L'armadio è vuoto. Aggiungi le prime foto: servono almeno una maglia, un paio di pantaloni (oppure un abito) e un paio di scarpe.</p>
+    <div class="actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+      <button class="btn o s" id="exp">Salva una copia dell'armadio</button>
+      <label class="btn o s" style="cursor:pointer">Ripristina una copia<input type="file" id="imp" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="v-proc" class="hide">
+    <h1 style="font-size:clamp(24px,4vw,32px)">Preparo i tuoi vestiti…</h1>
+    <div class="prog"><div id="pt">0 di 0</div><div class="bar"><i id="pb"></i></div></div>
+  </section>
+
+  <!-- OUTFIT -->
+  <section id="v-out" class="hide">
+    <div class="filters hide" id="fil">
+      <label>Occasione<select id="fO"></select></label>
+      <label>Clima<select id="fS"><option value="auto">Meteo di oggi</option><option value="cold">Freddo</option><option value="cool">Fresco</option><option value="mild">Mite</option><option value="warm">Caldo</option><option value="any">Non importa</option></select></label>
+    </div>
+    <p class="wxl hide" id="wxl" role="status"></p>
+    <div id="lookBox"></div>
+  </section>
+
+  <!-- SALVATI -->
+  <section id="v-sav" class="hide">
+    <div class="saved" id="savedG"></div>
+    <p class="empty hide" id="emptyS">Non hai ancora salvato nessun outfit. Nella scheda Outfit tocca «Mi piace» per tenere quelli che ti convincono.</p>
+  </section>
+
+  <p class="note">Le foto non vengono inviate a nessun server: restano nella memoria di questo browser. Per il meteo, solo se consenti la posizione, viene chiesta la previsione al servizio gratuito Open-Meteo con coordinate approssimate (circa 10 km). Se cancelli i dati del browser o cambi telefono le perdi, quindi ogni tanto usa «Salva una copia dell'armadio».</p>
+</main>
+
+<footer><div class="w">© Private Me</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="sh hide" id="sheet" role="dialog" aria-modal="true" aria-label="Dettagli capo"><div id="sheetIn"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CATS=[['top','Maglia / camicia'],['bottom','Pantaloni / gonna'],['dress','Abito'],['outer','Giacca / cappotto'],['shoes','Scarpe'],['socks','Calzini'],['acc','Accessorio']];
+const CN=Object.fromEntries(CATS), ORDER=['acc','outer','top','dress','bottom','socks','shoes'];
+const PAL=[['#1a1a1a','Nero'],['#f4f4f0','Bianco'],['#8a8a8a','Grigio'],['#d8c3a0','Beige'],['#6b4a32','Marrone'],['#1f2f55','Blu navy'],['#4a6a9a','Jeans'],['#8fb8e0','Azzurro'],['#3f7a4f','Verde'],['#6f7040','Oliva'],['#e8c53a','Giallo'],['#e07b2e','Arancio'],['#c0392b','Rosso'],['#6e1f2f','Bordeaux'],['#e79bb0','Rosa'],['#7a4fa0','Viola']];
+const STY=[['any','Qualsiasi'],['casual','Casual'],['elegant','Elegante'],['party','Sera / festa'],['sport','Sport']],SEA=[['all','Tutto l\'anno'],['warm','Caldo'],['cold','Freddo']];
+const OCC=[
+ {k:'serata',l:'Serata tra amici',ok:['any','casual','party'],pref:['party','casual'],ev:1,mc:3},
+ {k:'aperitivo',l:'Aperitivo',ok:['any','casual','elegant'],pref:['casual','elegant'],ev:1,mc:3},
+ {k:'cena',l:'Cena fuori',ok:['any','casual','elegant'],pref:['elegant'],ev:1,mc:2},
+ {k:'date',l:'Appuntamento',ok:['any','casual','elegant','party'],pref:['elegant'],ev:1,mc:2},
+ {k:'kebab',l:'Kebabbaro / fast food',ok:['any','casual','sport'],pref:['casual'],ev:1,mc:3},
+ {k:'disco',l:'Discoteca elegante',ok:['any','elegant','party'],pref:['party','elegant'],ev:1,mc:3},
+ {k:'regg',l:'Reggaeton / festa',ok:['any','casual','party','sport'],pref:['party'],ev:1,mc:3},
+ {k:'centro',l:'Uscita in centro storico',ok:['any','casual','elegant'],pref:['casual'],ev:0,mc:2},
+ {k:'lusso',l:'Uscita di lusso',ok:['any','elegant'],pref:['elegant'],ev:1,mc:1,lux:1},
+ {k:'spesa',l:'Casual / spesa',ok:['any','casual','sport'],pref:['casual'],ev:0,mc:2},
+ {k:'lavoro',l:'Lavoro / ufficio',ok:['any','casual','elegant'],pref:['elegant'],ev:0,mc:1},
+ {k:'cerimonia',l:'Cerimonia',ok:['any','elegant'],pref:['elegant'],ev:1,mc:1,lux:1},
+ {k:'sport',l:'Sport / palestra',ok:['any','sport'],pref:['sport'],ev:0,mc:3},
+ {k:'altro',l:'Altro',ok:['any','casual','elegant','party','sport'],pref:[],ev:0,mc:2}
+];
+let occ=null,wx=null;
+let items=[],outfits=[],prefs={},urls={},tab='arm',catF='all',queue=[],qi=0;
+
+/* ---------- archivio locale (IndexedDB) ---------- */
+let dbp;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('pm-outfit',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('items',{keyPath:'id'});d.createObjectStore('outfits',{keyPath:'id'});d.createObjectStore('prefs',{keyPath:'key'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function tx(st,mode,fn){const d=await db();return new Promise((res,rej)=>{const t=d.transaction(st,mode),s=t.objectStore(st),q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
+const getAll=st=>tx(st,'readonly',s=>s.getAll());
+const put=(st,v)=>tx(st,'readwrite',s=>s.put(v));
+const del=(st,k)=>tx(st,'readwrite',s=>s.delete(k));
+function url(it){return urls[it.id]||(urls[it.id]=URL.createObjectURL(it.blob))}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- colore ---------- */
+function rgb(h){return[1,3,5].map(i=>parseInt(h.substr(i,2),16))}
+function hex(r,g,b){return'#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}
+function info(h){
+  const[r,g,b]=rgb(h),mx=Math.max(r,g,b),mn=Math.min(r,g,b),c=(mx-mn)/255,l=(mx+mn)/510;
+  let hu=0;if(mx!==mn){const d=mx-mn;hu=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hu=(hu*60+360)%360}
+  const n=c<.2||l<.14||l>.92||(hu>=18&&hu<=48&&c<.5&&l>.2&&l<.85)||(hu>=200&&hu<=250&&l<.3)||(hu>=200&&hu<=228&&c<.42);
+  return{h:hu,c,l,n};
+}
+function nearestPal(h){const a=rgb(h);let b=PAL[0][0],bd=1e9;for(const[p]of PAL){const q=rgb(p),d=(a[0]-q[0])**2+(a[1]-q[1])**2+(a[2]-q[2])**2;if(d<bd){bd=d;b=p}}return b}
+
+/* ---------- foto: ritaglio e colore ---------- */
+async function loadImg(f){try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){const im=new Image(),u=URL.createObjectURL(f);im.src=u;await im.decode();return im}}
+function analyze(src,W,H){
+  const S=160,k=S/Math.max(W,H),cw=Math.max(8,Math.round(W*k)),ch=Math.max(8,Math.round(H*k));
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,cw,ch);
+  const d=x.getImageData(0,0,cw,ch).data,at=(i,j)=>(j*cw+i)*4;
+  const bd=[[],[],[]];
+  for(let i=0;i<cw;i++)for(const j of[0,1,2,ch-1,ch-2,ch-3]){const p=at(i,j);for(let q=0;q<3;q++)bd[q].push(d[p+q])}
+  for(let j=0;j<ch;j++)for(const i of[0,1,2,cw-1,cw-2,cw-3]){const p=at(i,j);for(let q=0;q<3;q++)bd[q].push(d[p+q])}
+  const bg=bd.map(a=>{a.sort((p,q)=>p-q);return a[a.length>>1]});
+  const mask=new Uint8Array(cw*ch),rowC=new Uint16Array(ch),colC=new Uint16Array(cw);let cnt=0;
+  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const p=at(i,j),e=Math.hypot(d[p]-bg[0],d[p+1]-bg[1],d[p+2]-bg[2]);if(e>46){mask[j*cw+i]=1;cnt++;rowC[j]++;colC[i]++}}
+  let box=[0,0,1,1],use=null;
+  if(cnt>.04*cw*ch&&cnt<.9*cw*ch){
+    const tr=Math.max(2,.02*cw),tc=Math.max(2,.02*ch);
+    let y0=0,y1=ch-1,x0=0,x1=cw-1;
+    while(y0<ch&&rowC[y0]<tr)y0++;while(y1>y0&&rowC[y1]<tr)y1--;
+    while(x0<cw&&colC[x0]<tc)x0++;while(x1>x0&&colC[x1]<tc)x1--;
+    const px=.04;box=[Math.max(0,x0/cw-px),Math.max(0,y0/ch-px),Math.min(1,(x1+1)/cw+px),Math.min(1,(y1+1)/ch+px)];use=mask;
+  }
+  const bins=new Map();
+  const cx0=Math.floor(cw*.28),cx1=Math.ceil(cw*.72),cy0=Math.floor(ch*.28),cy1=Math.ceil(ch*.72);
+  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){
+    if(use?!use[j*cw+i]:(i<cx0||i>=cx1||j<cy0||j>=cy1))continue;
+    const p=at(i,j),key=(d[p]>>4)<<8|(d[p+1]>>4)<<4|(d[p+2]>>4);let b=bins.get(key);if(!b){b=[0,0,0,0];bins.set(key,b)}b[0]++;b[1]+=d[p];b[2]+=d[p+1];b[3]+=d[p+2];
+  }
+  let best=null;for(const b of bins.values())if(!best||b[0]>best[0])best=b;
+  const col=best?hex(best[1]/best[0],best[2]/best[0],best[3]/best[0]):'#8a8a8a';
+  return{box,color:nearestPal(col)};
+}
+async function prepare(f){
+  const src=await loadImg(f),W=src.width||src.naturalWidth,H=src.height||src.naturalHeight;
+  const a=analyze(src,W,H),sx=a.box[0]*W,sy=a.box[1]*H,sw=(a.box[2]-a.box[0])*W,sh=(a.box[3]-a.box[1])*H,k=Math.min(1,640/Math.max(sw,sh));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));
+  c.getContext('2d').drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);
+  if(src.close)src.close();
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+  return{id:uid(),blob,cat:'',color:a.color,style:'any',season:'all',added:Date.now()};
+}
+
+/* ---------- vista armadio ---------- */
+function show(v){tab=v;for(const[k,id]of[['arm','v-arm'],['out','v-out'],['sav','v-sav'],['proc','v-proc']])$(id).classList.toggle('hide',k!==v);
+  for(const[k,id]of[['arm','t-arm'],['out','t-out'],['sav','t-sav']])$(id).setAttribute('aria-selected',String(k===v));
+  if(v==='arm')drawArm();if(v==='out')drawOut();if(v==='sav')drawSaved();scrollTo(0,0)}
+$('t-arm').onclick=()=>show('arm');$('t-out').onclick=()=>show('out');$('t-sav').onclick=()=>show('sav');
+function tile(it,extra){
+  const b=document.createElement('button');b.className='tile';b.type='button';
+  b.innerHTML='<span class="im"><img alt=""></span><span class="lb"><i class="dot"></i><span></span></span>';
+  b.querySelector('img').src=url(it);b.querySelector('.dot').style.background=it.color;
+  const nm=PAL.find(p=>p[0]===it.color);b.querySelector('.lb span').textContent=(CN[it.cat]||'Da classificare')+(nm?' · '+nm[1]:'');
+  b.setAttribute('aria-label',(CN[it.cat]||'Capo da classificare'));
+  if(!it.cat){const n=document.createElement('span');n.className='nw';n.textContent='Da classificare';b.querySelector('.im').append(n)}
+  return b;
+}
+function drawArm(){
+  const todo=items.filter(i=>!i.cat);
+  $('todo').classList.toggle('hide',!todo.length);
+  $('todoT').textContent=todo.length===1?'1 capo aspetta di essere classificato':todo.length+' capi aspettano di essere classificati';
+  $('emptyA').classList.toggle('hide',!!items.length);
+  const cf=$('cfil');cf.textContent='';
+  if(items.length){
+    const opts=[['all','Tutti',items.length],...CATS.map(([k,l])=>[k,l.split(' /')[0],items.filter(i=>i.cat===k).length]).filter(o=>o[2])];
+    if(!opts.some(o=>o[0]===catF))catF='all';
+    opts.forEach(([k,l,n])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l+' '+n;b.setAttribute('aria-pressed',String(catF===k));b.onclick=()=>{catF=k;drawArm()};cf.append(b)});
+  }
+  const g=$('grid');g.textContent='';
+  items.filter(i=>catF==='all'||i.cat===catF).sort((a,b)=>ORDER.indexOf(a.cat)-ORDER.indexOf(b.cat)||b.added-a.added).forEach(it=>{const t=tile(it);t.onclick=()=>openSheet([it.id],0,false);g.append(t)});
+}
+$('todoB').onclick=()=>openSheet(items.filter(i=>!i.cat).map(i=>i.id),0,true);
+
+/* ---------- aggiunta foto ---------- */
+async function addFiles(files){
+  const list=[...files].filter(f=>f.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name));
+  if(!list.length)return;
+  show('proc');const ids=[];let bad=0;
+  for(let i=0;i<list.length;i++){
+    $('pt').textContent='Foto '+(i+1)+' di '+list.length;$('pb').style.width=(i/list.length*100)+'%';
+    await new Promise(r=>setTimeout(r,20));
+    try{const it=await prepare(list[i]);await put('items',it);items.push(it);ids.push(it.id)}catch(e){bad++}
+  }
+  $('pb').style.width='100%';
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  show('arm');
+  if(bad)toast(bad+(bad>1?' foto non leggibili':' foto non leggibile')+' da questo browser: prova in JPEG');
+  if(ids.length)openSheet(ids,0,true);
+}
+$('file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('on')));
+drop.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});
+
+/* ---------- scheda capo ---------- */
+function chipRow(opts,cur,fn,cls){
+  const r=document.createElement('div');r.className='chips';
+  opts.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.className='chip '+(cls||'');b.textContent=l;b.setAttribute('aria-pressed',String(cur===k));b.onclick=()=>fn(k);r.append(b)});
+  return r;
+}
+function close(){$('sheet').classList.add('hide');queue=[];if(tab==='arm')drawArm()}
+function openSheet(ids,i,review){queue=ids;qi=i;rev=review;renderSheet();$('sheet').classList.remove('hide')}
+let rev=false;
+function renderSheet(){
+  const it=items.find(x=>x.id===queue[qi]);if(!it)return close();
+  const root=$('sheetIn');root.textContent='';
+  const top=document.createElement('div');top.className='top';
+  top.innerHTML='<span></span><button class="chip" type="button">'+(rev?'Fine':'Chiudi')+'</button>';
+  top.firstChild.textContent=rev?'Capo '+(qi+1)+' di '+queue.length:'Dettagli del capo';
+  top.lastChild.onclick=close;root.append(top);
+  const ph=document.createElement('div');ph.className='ph';const im=document.createElement('img');im.alt='Capo';im.src=url(it);ph.append(im);root.append(ph);
+  const save=()=>put('items',it);
+  let h=document.createElement('h2');h.textContent='Colore';root.append(h);
+  const sw=document.createElement('div');sw.className='sw';
+  PAL.forEach(([c,n])=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.title=n;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',String(it.color===c));b.onclick=()=>{it.color=c;save();renderSheet()};sw.append(b)});
+  root.append(sw);
+  h=document.createElement('h2');h.textContent='Stile (aiuta ad abbinarlo all\'occasione giusta)';root.append(h);
+  root.append(chipRow(STY,it.style,k=>{it.style=k;save();renderSheet()}));
+  const dt=document.createElement('details');dt.className='more';dt.innerHTML='<summary>Stagione</summary>';
+  const h2=document.createElement('h2');h2.textContent='Quando lo metti';dt.append(h2);dt.append(chipRow(SEA,it.season,k=>{it.season=k;save();renderSheet();root.querySelector('details').open=true}));
+  root.append(dt);
+  h=document.createElement('h2');h.textContent=rev&&!it.cat?'Che cos\'è? (tocca per continuare)':'Categoria';root.append(h);
+  root.append(chipRow(CATS,it.cat,k=>{it.cat=k;save();if(rev){qi++;if(qi>=queue.length){close();toast('Fatto')}else renderSheet()}else renderSheet()},'big'));
+  const ft=document.createElement('div');ft.className='foot';
+  const d=document.createElement('button');d.className='btn d s';d.type='button';d.textContent='Elimina capo';
+  d.onclick=async()=>{await del('items',it.id);items=items.filter(x=>x!==it);URL.revokeObjectURL(urls[it.id]);delete urls[it.id];
+    const rest=queue.filter(x=>x!==it.id);queue=rest;if(qi>=queue.length)qi=Math.max(0,queue.length-1);queue.length?renderSheet():close();toast('Capo eliminato')};
+  ft.append(d);
+  if(rev){const s=document.createElement('button');s.className='btn o s';s.type='button';s.textContent='Salta';s.onclick=()=>{qi++;qi>=queue.length?close():renderSheet()};ft.append(s)}
+  root.append(ft);
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').classList.contains('hide'))close()});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close()});
+
+/* ---------- generatore di outfit ---------- */
+let look=[],li=-1,lastKey='';
+const pk=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+function pairS(a,b){if(a.n||b.n)return a.n&&b.n?1:2;let d=Math.abs(a.h-b.h);if(d>180)d=360-d;return d<25?2:d>150?1:d<60?0:-3}
+function score(o,oc){
+  const main=[o.top,o.bottom,o.dress,o.outer].filter(Boolean),inf=new Map();
+  const I=x=>{if(!inf.has(x.id))inf.set(x.id,info(x.color));return inf.get(x.id)};
+  let s=0;
+  const col=main.filter(x=>!I(x).n).length;if(col>oc.mc)s-=4*(col-oc.mc);
+  if(oc.lux)s+=main.length-col;
+  [...main,o.shoes].forEach(x=>{if(oc.pref.includes(x.style))s+=1.5});
+  for(let i=0;i<main.length;i++)for(let j=i+1;j<main.length;j++)s+=pairS(I(main[i]),I(main[j]));
+  main.forEach(m=>{s+=pairS(I(o.shoes),I(m))/2});
+  if(o.acc)s+=pairS(I(o.acc),I(o.shoes))/2;
+  if(o.top&&o.bottom&&Math.abs(I(o.top).l-I(o.bottom).l)>.25)s+=1;
+  const all=[o.acc,o.outer,o.top,o.dress,o.bottom,o.socks,o.shoes].filter(Boolean),p=prefs.pairs||{};
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)s+=1.5*Math.max(-3,Math.min(3,p[pk(all[i].id,all[j].id)]||0));
+  return s;
+}
+const band=t=>t<9?'cold':t<16?'cool':t<23?'mild':'warm',BL={cold:'Freddo',cool:'Fresco',mild:'Mite',warm:'Caldo'};
+function refT(){return occ&&occ.ev?wx.min+(wx.max-wx.min)*.25:wx.t}
+function climate(){const v=$('fS').value;return v==='auto'?(wx&&typeof wx==='object'?band(refT()):'any'):v}
+function wxLine(){
+  const el=$('wxl');
+  if($('fS').value!=='auto'){el.classList.add('hide');return}
+  el.classList.remove('hide');
+  if(wx==='load'){el.textContent='Controllo il meteo…';return}
+  if(!wx){el.textContent='Meteo non disponibile: scegli tu il clima qui sopra.';return}
+  const T=Math.round(refT());
+  el.textContent='Oggi '+Math.round(wx.t)+'° percepiti (min '+Math.round(wx.min)+'°, max '+Math.round(wx.max)+'°). '+(occ&&occ.ev?'Per la sera conto circa ':'Conto circa ')+T+'°: '+BL[band(refT())].toLowerCase()+'.'+(wx.rain>=50?' Possibile pioggia: porta un ombrello.':'');
+}
+async function getWeather(){
+  if(wx&&wx!=='load'&&Date.now()-wx.at<18e5)return;
+  wx='load';wxLine();
+  try{
+    let pos=null;try{pos=JSON.parse(localStorage.getItem('pm-pos')||'null')}catch(e){}
+    if(!pos){
+      pos=await new Promise((ok,ko)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ok({la:+p.coords.latitude.toFixed(1),lo:+p.coords.longitude.toFixed(1)}),ko,{timeout:12000,maximumAge:36e5}):ko(new Error('no')));
+      try{localStorage.setItem('pm-pos',JSON.stringify(pos))}catch(e){}
+    }
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+pos.la+'&longitude='+pos.lo+'&current=apparent_temperature&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1');
+    if(!r.ok)throw new Error('http');
+    const j=await r.json();
+    wx={t:j.current.apparent_temperature,min:j.daily.temperature_2m_min[0],max:j.daily.temperature_2m_max[0],rain:j.daily.precipitation_probability_max[0]||0,at:Date.now()};
+    if([wx.t,wx.min,wx.max].some(v=>typeof v!=='number'))throw new Error('data');
+  }catch(e){wx=null;try{localStorage.removeItem('pm-pos')}catch(_){}toast('Non riesco a leggere il meteo: scegli tu il clima')}
+  lastKey='';if(tab==='out')drawOut();
+}
+function generate(){
+  const sea=climate();
+  const bad={cold:['warm'],cool:['warm'],mild:['cold'],warm:['cold'],any:[]}[sea]||[];
+  const ok=i=>occ.ok.includes(i.style)&&!bad.includes(i.season);
+  const by={};CATS.forEach(([k])=>by[k]=items.filter(i=>i.cat===k&&ok(i)));
+  const miss=[];
+  if(!by.shoes.length)miss.push('un paio di scarpe');
+  if(!by.dress.length&&!(by.top.length&&by.bottom.length)){if(!by.top.length)miss.push('una maglia');if(!by.bottom.length)miss.push('dei pantaloni o una gonna')}
+  if(miss.length)return{miss};
+  const r=a=>a[Math.floor(Math.random()*a.length)],seen=new Set(),res=[],canSep=by.top.length&&by.bottom.length;
+  for(let n=0;n<600;n++){
+    const o={shoes:r(by.shoes)};
+    if(by.dress.length&&(!canSep||Math.random()<.3))o.dress=r(by.dress);else{o.top=r(by.top);o.bottom=r(by.bottom)}
+    if(by.outer.length&&Math.random()<({cold:1,cool:.8,mild:.2,warm:0,any:.35}[sea]))o.outer=r(by.outer);
+    if(by.socks.length)o.socks=r(by.socks);
+    if(by.acc.length&&Math.random()<.5)o.acc=r(by.acc);
+    const key=ORDER.map(k=>o[k]?o[k].id:'').join('.');if(seen.has(key))continue;seen.add(key);
+    o.s=score(o,occ)+Math.random()*1.5;res.push(o);
+  }
+  res.sort((a,b)=>b.s-a.s);return{list:res.slice(0,40)};
+}
+function outTile(it,wide){const t=tile(it);t.tabIndex=-1;if(wide)t.classList.add('w2');return t}
+function lookNode(o,compact){
+  const box=document.createElement('div');box.className='look';const g=document.createElement('div');g.className='g';
+  const parts=ORDER.filter(k=>o[k]),pair=parts.length%2===1;
+  parts.forEach((k,i)=>g.append(outTile(o[k],pair&&i===0&&!compact)));
+  box.append(g);return box;
+}
+function occPicker(){
+  const d=document.createElement('div');d.className='pick';
+  d.innerHTML='<h2>Che occasione è?</h2>';
+  const r=document.createElement('div');r.className='chips c';
+  OCC.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='chip big';b.textContent=o.l;b.onclick=()=>{occ=o;lastKey='';look=[];if($('fS').value==='auto')getWeather();drawOut()};r.append(b)});
+  d.append(r);return d;
+}
+function drawOut(){
+  const box=$('lookBox');box.textContent='';
+  if(!items.some(i=>i.cat)&&items.length){const p=document.createElement('p');p.className='empty';p.textContent='Prima di tutto classifica i capi che hai aggiunto, poi torna qui.';box.append(p);$('fil').classList.add('hide');$('wxl').classList.add('hide');return}
+  if(!occ){$('fil').classList.add('hide');$('wxl').classList.add('hide');box.append(occPicker());return}
+  $('fil').classList.remove('hide');$('fO').value=occ.k;wxLine();
+  if($('fS').value==='auto'&&wx==='load')return;
+  const key=occ.k+$('fS').value+(wx&&wx!=='load'?band(refT()):'')+items.map(i=>i.id+i.cat+i.color+i.style+i.season).join();
+  if(key!==lastKey||!look.length){lastKey=key;const g=generate();if(g.miss){const p=document.createElement('p');p.className='empty';p.textContent='Per creare un outfit mi manca ancora '+g.miss.join(' e ')+'. Aggiungi le foto nella scheda Armadio'+((occ.k!=='altro'||$('fS').value!=='any')?' oppure cambia occasione e clima.':'.');look=[];li=-1;box.append(p);return}look=g.list;li=0}
+  const o=look[li];
+  box.append(lookNode(o));
+  const cl=items.filter(i=>i.cat);if(cl.length>=6&&cl.filter(i=>i.style==='any').length>cl.length*.6){const h=document.createElement('p');h.className='hint';h.textContent='Per abbinamenti più adatti all\'occasione, indica lo stile dei tuoi capi (casual, elegante, sera, sport): tocca un capo nell\'armadio.';box.append(h)}
+  const act=document.createElement('div');act.className='act';
+  const no=document.createElement('button');no.className='btn o';no.textContent='Non mi piace';no.onclick=()=>rate(o,-1);
+  const yes=document.createElement('button');yes.className='btn o';yes.textContent='♥ Mi piace';yes.onclick=()=>rate(o,1);
+  const nx=document.createElement('button');nx.className='btn';nx.textContent='Un altro outfit';nx.onclick=()=>{li++;if(li>=look.length){lastKey='';look=[]}drawOut()};
+  act.append(no,yes,nx);box.append(act);
+  const c=document.createElement('p');c.className='cnt';c.textContent='Proposta '+(li+1)+' di '+look.length;box.append(c);
+}
+async function rate(o,v){
+  const all=ORDER.map(k=>o[k]).filter(Boolean),p=prefs.pairs||(prefs.pairs={});
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const k=pk(all[i].id,all[j].id);p[k]=Math.max(-3,Math.min(3,(p[k]||0)+v))}
+  put('prefs',{key:'pairs',v:p}).catch(()=>{});
+  if(v>0){const rec={id:uid(),ids:ORDER.map(k=>o[k]&&o[k].id).filter(Boolean),date:Date.now()};outfits.push(rec);await put('outfits',rec);toast('Outfit salvato')}
+  li++;if(li>=look.length){lastKey='';look=[]}drawOut();
+}
+OCC.forEach(o=>{const e=document.createElement('option');e.value=o.k;e.textContent=o.l;$('fO').append(e)});
+$('fO').onchange=()=>{occ=OCC.find(o=>o.k===$('fO').value);lastKey='';look=[];drawOut()};
+$('fS').onchange=()=>{lastKey='';look=[];if($('fS').value==='auto')getWeather();drawOut()};
+
+/* ---------- salvati ---------- */
+function drawSaved(){
+  const g=$('savedG');g.textContent='';let n=0;
+  outfits.slice().sort((a,b)=>b.date-a.date).forEach(rec=>{
+    const its=rec.ids.map(id=>items.find(i=>i.id===id)).filter(Boolean);if(its.length<2)return;n++;
+    const o={};its.forEach(i=>{o[i.cat]=i});
+    const node=lookNode(o,true),b=document.createElement('button');b.className='btn d s';b.style.marginTop='10px';b.style.width='100%';b.textContent='Rimuovi';
+    b.onclick=async()=>{await del('outfits',rec.id);outfits=outfits.filter(x=>x!==rec);drawSaved()};
+    node.append(b);g.append(node);
+  });
+  $('emptyS').classList.toggle('hide',n>0);
+}
+
+/* ---------- copia di sicurezza ---------- */
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+$('exp').onclick=async()=>{
+  if(!items.length)return toast('L\'armadio è ancora vuoto');
+  const data={v:1,items:await Promise.all(items.map(async i=>({...i,blob:undefined,img:await b64(i.blob)}))),outfits,prefs:prefs.pairs||{}};
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  a.href=u;a.download='armadio-private-me.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Copia salvata');
+};
+$('imp').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.items))throw 0;let n=0;
+    for(const x of d.items){if(!x.id||!x.img||items.some(i=>i.id===x.id))continue;const blob=await(await fetch(x.img)).blob();const it={id:x.id,blob,cat:CN[x.cat]?x.cat:'',color:x.color||'#8a8a8a',style:x.style||'any',season:x.season||'all',added:x.added||Date.now()};await put('items',it);items.push(it);n++}
+    for(const o of d.outfits||[]){if(o.id&&!outfits.some(i=>i.id===o.id)){await put('outfits',o);outfits.push(o)}}
+    prefs.pairs=Object.assign({},prefs.pairs,d.prefs||{});await put('prefs',{key:'pairs',v:prefs.pairs});
+    lastKey='';drawArm();toast(n?n+' capi ripristinati':'Nessun capo nuovo da ripristinare');
+  }catch(err){toast('File non valido')}
+};
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+
+/* ---------- avvio ---------- */
+(async()=>{
+  try{items=await getAll('items');outfits=await getAll('outfits');const p=(await getAll('prefs')).find(x=>x.key==='pairs');prefs.pairs=p?p.v:{}}
+  catch(e){toast('Il browser non permette di salvare l\'armadio (navigazione privata?)')}
+  show('arm');
+})();
+}
+</script>
+</body>
+</html>
